@@ -1,0 +1,34 @@
+name: Alt Arch Riscv64
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+    branches:
+      - master
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build mc (riscv64)
+    runs-on: ubuntu-24.04-riscv
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Set up Go
+        uses: actions/setup-go@v6
+        with:
+          go-version: stable
+          cache: false
+
+      - name: Build
+        run: |
+          go version
+          time go build -o mc-bin .
+
+      - name: Verify
+        run: |
+          ./mc-bin --version
+          file mc-bin
